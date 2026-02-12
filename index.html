@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLITZTEEN - MAN 1 NGANJUK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <style>
+        :root {
+            --primary-blue: #1e3799;
+            --light-blue: #4a69bd;
+            --accent-yellow: #feca57;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c2461 0%, #1e3799 100%);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* --- Dekorasi Alat Sekolah --- */
+        .school-icon {
+            position: absolute;
+            opacity: 0.2;
+            z-index: 0;
+            filter: invert(1);
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* --- Header & Logo --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo-container img {
+            height: 50px;
+            margin-right: 15px;
+            border-radius: 50%;
+        }
+
+        /* --- Section Styling --- */
+        section {
+            min-height: 100vh;
+            padding: 100px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        /* --- Slide 1: Home --- */
+        .hero-text h1 { font-size: 4rem; text-shadow: 3px 3px var(--light-blue); }
+        .hero-text h2 { color: var(--accent-yellow); font-weight: 400; }
+
+        /* --- Slide 2: Anggota --- */
+        .grid-anggota {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .nama-siswa {
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            border-left: 4px solid var(--accent-yellow);
+        }
+        .nama-siswa:hover { background: var(--accent-yellow); color: #000; transform: scale(1.05); }
+
+        /* --- Slide 3: Struktur --- */
+        .struktur-box {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .jabatan {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 15px;
+        }
+        .jabatan h3 { color: var(--accent-yellow); margin-bottom: 5px; }
+
+        /* --- Slide 4: Memory --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .photo-card {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            transform: rotate(-2deg);
+            transition: 0.3s;
+        }
+        .photo-card:nth-child(even) { transform: rotate(2deg); }
+        .photo-card:hover { transform: rotate(0) scale(1.1); z-index: 10; }
+        .photo-placeholder {
+            width: 100%;
+            height: 200px;
+            background: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            border-radius: 5px;
+        }
+        .caption { color: #333; text-align: center; margin-top: 10px; font-weight: bold; }
+
+        footer { text-align: center; padding: 20px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <div class="school-icon" style="top: 15%; left: 5%; font-size: 50px;">✏️</div>
+    <div class="school-icon" style="top: 70%; left: 80%; font-size: 60px;">📚</div>
+    <div class="school-icon" style="top: 40%; left: 90%; font-size: 40px;">📐</div>
+    <div class="school-icon" style="bottom: 10%; left: 10%; font-size: 50px;">🎒</div>
+
+    <nav>
+        <div class="logo-container">
+            <img src="c:\Users\LOQ\Downloads\Screenshot_2026-02-12-15-22-40-651_com.google.android.googlequicksearchbox-edit.jpg.jpeg" alt="Logo MAN 1 Nganjuk">
+            <img src="c:\Users\LOQ\Downloads\logo-kelas.png.jpeg" alt="Logo Blitzteen">
+        </div>
+        <div>
+            <a href="#home" style="color:white; text-decoration:none; margin-left:20px;">Home</a>
+            <a href="#anggota" style="color:white; text-decoration:none; margin-left:20px;">Anggota</a>
+            <a href="#struktur" style="color:white; text-decoration:none; margin-left:20px;">Struktur</a>
+            <a href="#memory" style="color:white; text-decoration:none; margin-left:20px;">Memory</a>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div class="hero-text">
+            <h1 class="reveal">BLITZTEEN</h1>
+            <h2 class="reveal">MAN 1 NGANJUK</h2>
+            <div class="card reveal" style="margin-top: 30px;">
+                <p>Selamat datang di rumah digital <b>Blitzteen</b>. Kami bukan sekadar kelas, melainkan keluarga besar yang tumbuh bersama di bawah naungan MAN 1 Nganjuk. Dibimbing oleh wali kelas kebanggaan kami, <b>BU RATNA</b>, kami melangkah dengan kreativitas tanpa batas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="anggota">
+        <h2 class="reveal">Our Squad (36 Siswa)</h2>
+        <div class="grid-anggota reveal">
+            <div class="nama-siswa">Nama Siswa 1</div>
+            <div class="nama-siswa">Nama Siswa 2</div>
+            <div class="nama-siswa">Nama Siswa 3</div>
+            <div class="nama-siswa">Nama Siswa 4</div>
+            <div class="nama-siswa">Nama Siswa 5</div>
+            <div class="nama-siswa">Nama Siswa 6</div>
+            <div class="nama-siswa">Nama Siswa 6</div>
+            <div class="nama-siswa">Nama Siswa 1</div>
+            <div class="nama-siswa">Nama Siswa 2</div>
+            <div class="nama-siswa">Nama Siswa 3</div>
+            <div class="nama-siswa">Nama Siswa 4</div>
+            <div class="nama-siswa">Nama Siswa 5</div>
+            <div class="nama-siswa">Nama Siswa 6</div>
+            <div class="nama-siswa">Nama Siswa 6</div>
+            <div class="nama-siswa">Nama Siswa 1</div>
+            <div class="nama-siswa">Nama Siswa 2</div>
+            <div class="nama-siswa">Nama Siswa 3</div>
+            <div class="nama-siswa">Nama Siswa 4</div>
+            <div class="nama-siswa">Nama Siswa 5</div>
+            <div class="nama-siswa">Nama Siswa 6</div>
+            <div class="nama-siswa">Nama Siswa 6</div>
+            <div class="nama-siswa">Nama Siswa 1</div>
+            <div class="nama-siswa">Nama Siswa 2</div>
+            <div class="nama-siswa">Nama Siswa 3</div>
+            <div class="nama-siswa">Nama Siswa 4</div>
+            <div class="nama-siswa">Nama Siswa 5</div>
+            <div class="nama-siswa">Nama Siswa 6</div>
+            <div class="nama-siswa">Nama Siswa 6</div>
+            <div class="nama-siswa">Nama Siswa 1</div>
+            <div class="nama-siswa">Nama Siswa 2</div>
+            <div class="nama-siswa">Nama Siswa 3</div>
+            <div class="nama-siswa">Nama Siswa 4</div>
+            <div class="nama-siswa">Nama Siswa 5</div>
+            <div class="nama-siswa">Nama Siswa 6</div>
+            <div class="nama-siswa">Nama Siswa 6</div>
+            <div class="nama-siswa">Nama Siswa 1</div>
+            
+        </div>
+    </section>
+
+    <section id="struktur">
+        <h2 class="reveal">Class Structure</h2>
+        <div class="card reveal" style="background: rgba(255,255,255,0.05);">
+            <div class="struktur-box">
+                <div class="jabatan">
+                    <h3>Ketua Kelas</h3>
+                    <p>Abdurrahman Habib</p>
+                </div>
+                <div class="jabatan">
+                    <h3>Wakil Ketua</h3>
+                    <p>Daniel Muhammad Affandy</p>
+                </div>
+                <div class="jabatan">
+                    <h3>Sekretaris 1</h3>
+                    <p>Dinda Nur Rohmawati</p>
+                </div>
+                <div class="jabatan">
+                    <h3>Sekretaris 2</h3>
+                    <p>Dhurotul Karomah Iliyyin</p>
+                </div>
+                <div class="jabatan">
+                    <h3>Bendahara 1</h3>
+                    <p>Sinta Nila Sari</p>
+                </div>
+                <div class="jabatan">
+                    <h3>Bendahara 2</h3>
+                    <p>Haidar Abdillah Nursamsi</p>
+                </div>
+            </div>
+            <div style="margin-top: 30px; text-align: center;">
+                <h3 style="color: var(--accent-yellow);">Wali Kelas: BU RATNA</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="memory">
+        <h2 class="reveal">Jogja Memories</h2>
+        <h3 class="reveal" style="margin-bottom: 20px;">Tebing Breksi</h3>
+        <div class="gallery reveal">
+            <div class="photo-card">
+                <div class="photo-placeholder">FOTO BREKSI 1</div>
+                <p class="caption">The View</p>
+            </div>
+            <div class="photo-card">
+                <div class="photo-placeholder">FOTO BREKSI 2</div>
+                <p class="caption">Togetherness</p>
+            </div>
+            <div class="photo-card">
+                <div class="photo-placeholder">FOTO BREKSI 3</div>
+                <p class="caption">Moments</p>
+            </div>
+        </div>
+
+        <h3 class="reveal" style="margin: 40px 0 20px 0;">Malioboro</h3>
+        <div class="gallery reveal">
+            <div class="photo-card">
+                <div class="photo-placeholder">FOTO MALIOBORO 1</div>
+                <p class="caption">Night Walk</p>
+            </div>
+            <div class="photo-card">
+                <div class="photo-placeholder">FOTO MALIOBORO 2</div>
+                <p class="caption">Shopping Time</p>
+            </div>
+            <div class="photo-card">
+                <div class="photo-placeholder">FOTO MALIOBORO 3</div>
+                <p class="caption">Jogja Syahdu</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Blitzteen - MAN 1 Nganjuk. Created with Love.</p>
+    </footer>
+
+    <script>
+        // Animasi Masuk
+        ScrollReveal().reveal('.reveal', {
+            delay: 200,
+            distance: '50px',
+            duration: 1000,
+            origin: 'bottom',
+            interval: 200
+        });
+    </script>
+</body>
+</html>
